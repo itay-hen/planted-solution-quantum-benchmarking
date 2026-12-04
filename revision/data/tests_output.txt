@@ -15,7 +15,8 @@ PASS T8 multi-planted ground dimension = m^c x uncovered factor (golf_course, ex
 PASS T8b bimodal multi-planted: local kernel strictly larger than planted span (theorem hypothesis fails) -- local kernel dims {5} (m=2, d=8)
 PASS T9 product-state baseline: analytic gradient vs finite differences; fast energy vs dense expectation -- max grad error 8.4e-08; max energy error 7.2e-16
 PASS T10 publish: traceless publication; lambda_0 randomisation leaves the public Hamiltonian unchanged -- identity removed, trace zero, public E0 reproduced; lambda_0 shifts invisible
-PASS T11 coordinate witnesses cannot certify half-rank uniqueness; Haar draws give dim 1 -- min coordinate witness = 4; Haar draws = [1]
+PASS T11 half-rank witnesses: coordinate minimum 4; Theorem 2 witness and Haar draws give dim 1 -- min coordinate witness = 4; Theorem 2 witness = 1; Haar draws = [1]
 PASS T12 prefixes preserve the Clifford frame and reject invalid lengths -- full and shorter prefixes retain the same circuit
 PASS T13 non-divisible block sizes fail explicitly; valid blocks cover all qubits -- unsupported remainders rejected before generation
 PASS T14 publication keys reconstruct after JSON serialization and reject tampering -- six round trips verified without RNG replay; altered records rejected
+PASS T15 Theorem 2: half-rank ground dimension on random hypergraphs (mixed block and clause sizes) -- 200 instances (136 with a multi-clause component), 0 mismatches

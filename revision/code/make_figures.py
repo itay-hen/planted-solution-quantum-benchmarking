@@ -2,7 +2,7 @@
 Figures and tables for the revision (all regenerated from ../data).
   figs/fig_coverage.pdf   <- data/coverage.json
   figs/fig_gap.pdf        <- data/gap_scan.jsonl
-  data/tab_*.tex          <- LaTeX table bodies used in qb_gs_v22.tex
+  data/tab_*.tex          <- LaTeX table bodies used in the manuscript
   data/numbers.json       <- scalar numbers quoted in the text
 """
 import csv
@@ -16,6 +16,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, FancyBboxPatch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -47,6 +48,11 @@ def save_numbers():
 
 
 # ---------------------------------------------------------------------------
+def sig2(x):
+    """Two significant digits without scientific notation."""
+    return f"{float(f'{x:.2g}'):g}"
+
+
 def fig_coverage():
     d = json.load(open(os.path.join(DATA, "coverage.json")))
     R = d["regimes"]
@@ -63,17 +69,17 @@ def fig_coverage():
         M = np.array([r["M"] for r in rows])
         th = np.array([r["P_full_theory"] for r in rows])
         mc = np.array([r["P_full_mc"] for r in rows])
-        uh = np.array([r["P_graph_proxy_mc"] for r in rows])
+        uh = np.array([r["P_unique_halfrank_mc"] for r in rows])
         se = np.sqrt(np.maximum(th * (1 - th), 1e-12) / d["trials"])
         maxdev = max(maxdev, float(np.max(np.abs(mc - th) / np.maximum(se, 1.0 / d["trials"]))))
         ax.plot(M, th, ls=ls, color=col, lw=1.0, label=lab)
-        ax.plot(M, mc, mk, color=col, ms=3.0, mew=0)
-        ax.plot(M, uh, mk, color=col, ms=4.2, mfc="none", mew=0.6)
+        ax.plot(M, mc, mk, color=col, ms=2.6, mew=0)
+        ax.plot(M, uh, mk, color=col, ms=5.2, mfc="none", mew=0.7)
     for c, col in ((0, BLUE), (2, GREEN)):
         ax.axhline(math.exp(-math.exp(-c)), color=col, lw=0.6, ls=":")
     ax.set_xscale("log")
     ax.set_xlabel(r"number of blocks $M$")
-    ax.set_ylabel(r"$\Pr(N_{\rm unc}=0)$")
+    ax.set_ylabel("probability")
     ax.set_ylim(-0.03, 1.03)
     ax.set_xlim(5.5, 215)
     ax.legend(ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, handlelength=2.0,
@@ -240,7 +246,7 @@ def tab_baseline():
             rst = sorted({r.get("restarts", 20) for r in rs})
             rst_s = str(rst[0]) if len(rst) == 1 else f"{rst[0]}--{rst[-1]}"
             lines.append(f"{names[key]} & {n} & {rs[0]['M']} & {rs[0]['K']} & {rst_s} & "
-                         f"{solved}/{len(rs)} & {max(exc, 0):.2g} & {restart:.2f} & {tmed:.2g} \\\\")
+                         f"{solved}/{len(rs)} & {max(exc, 0):.2g} & {restart:.2f} & {sig2(tmed)} \\\\")
             NUMBERS[f"baseline_bs{key[0]}_cl{int(key[1])}_n{n}_solved"] = [solved, len(rs)]
             NUMBERS[f"baseline_bs{key[0]}_cl{int(key[1])}_n{n}_excess"] = float(exc)
             NUMBERS[f"baseline_bs{key[0]}_cl{int(key[1])}_n{n}_tmed"] = float(tmed)
@@ -280,12 +286,36 @@ def tab_v21():
     print("tab_v21:", len(rows), "instances")
 
 
+def fig_worked_example():
+    fig, ax = plt.subplots(figsize=(3.4, 2.35)); ax.set(xlim=(0, 10), ylim=(0, 6.9)); ax.axis("off")
+    B = [([1, 5], r"$|01\rangle$"), ([3], r"$|{+}\rangle$"), ([2, 6], r"$|{+}0\rangle$"),
+         ([4, 9], r"$\frac{|00\rangle+|11\rangle}{\sqrt{2}}$"), ([7, 8], r"$|10\rangle$")]
+    C = ["#4477AA", "#CC3355", "#228833", "#997700", "#882288"]
+    S = [(1, 2, 4), (2, 3, 5), (1, 3, 5), (3, 4, 5)]; K = ["#CC3355", "#1B8A7A", "#551133", "#997700"]
+    ls = ["-", (0, (1, 1)), (0, (4, 2)), "-."]
+    x = lambda i: 1 + 2 * i
+    for i, (q, t) in enumerate(B):
+        ax.add_patch(FancyBboxPatch((x(i) - .78, 4.3), 1.56, 1.0, boxstyle="round,pad=.05", fc=C[i] + "22", ec=C[i], lw=.8))
+        for j, v in enumerate(q):
+            X = x(i) + (j - (len(q) - 1) / 2) * .8
+            ax.add_patch(Circle((X, 4.8), .33, fc="white", ec=C[i], lw=1)); ax.text(X, 4.78, str(v), ha="center", va="center", fontsize=8)
+        ax.text(x(i), 6.0, t, ha="center", va="center", fontsize=9 if i == 3 else 8)
+        ax.text(x(i) , 3.85, f"$A_{i+1}$", ha="center", va="center", color=C[i], fontsize=9)
+    for k, s in enumerate(S):
+        X = 1.4 + 2.4 * k
+        for b in s: ax.plot([X, x(b - 1)], [1.45, 3.45], color=K[k], ls=ls[k], lw=1)
+        ax.text(X, 1.05, f"$S_{k+1}$", ha="center", va="center", fontsize=9, color=K[k])
+        ax.text(X, .4, "$\\{" + ",".join(map(str, s)) + "\\}$", ha="center", va="center", fontsize=8)
+    fig.savefig(os.path.join(FIGS, "fig_worked_example.pdf")); plt.close(fig)
+
+# ---------------------------------------------------------------------------
 if __name__ == "__main__":
     load_numbers()
-    what = sys.argv[1:] or ["coverage", "gap", "baseline", "v21"]
+    what = sys.argv[1:] or ["coverage", "gap", "baseline", "v21", "example"]
     for w in what:
         try:
-            {"coverage": fig_coverage, "gap": fig_gap, "baseline": tab_baseline, "v21": tab_v21}[w]()
+            {"coverage": fig_coverage, "gap": fig_gap, "baseline": tab_baseline, "v21": tab_v21,
+             "example": fig_worked_example}[w]()
         except FileNotFoundError as e:
             print("skip", w, e)
     save_numbers()

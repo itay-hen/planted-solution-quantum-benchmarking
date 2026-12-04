@@ -13,7 +13,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tests_pbcore.
 python3 make_figures.py
 ```
 
-The revision has 20 validation/regression checks, complete JSON certification keys,
+The revision has 21 validation/regression checks, complete JSON certification keys,
 and the data needed to regenerate its numerical figures and tables. It fixes
 Clifford prefixes losing their circuit, rejects non-divisible fixed block sizes,
 and validates serialized keys without replaying the generator's random choices.

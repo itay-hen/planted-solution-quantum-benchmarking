@@ -28,7 +28,7 @@
     "P_full_theory": 0.9999942779542589,
     "E_unc_mc": 0.0,
     "P_full_mc": 1.0,
-    "P_graph_proxy_mc": 1.0
+    "P_unique_halfrank_mc": 1.0
    },
    {
     "M": 8,
@@ -37,7 +37,7 @@
     "P_full_theory": 0.9993382874250846,
     "E_unc_mc": 0.0009,
     "P_full_mc": 0.9991,
-    "P_graph_proxy_mc": 0.9991
+    "P_unique_halfrank_mc": 0.9991
    },
    {
     "M": 10,
@@ -46,7 +46,7 @@
     "P_full_theory": 0.9920315691080194,
     "E_unc_mc": 0.00905,
     "P_full_mc": 0.991,
-    "P_graph_proxy_mc": 0.991
+    "P_unique_halfrank_mc": 0.991
    },
    {
     "M": 12,
@@ -55,7 +55,7 @@
     "P_full_theory": 0.9623031900365545,
     "E_unc_mc": 0.04035,
     "P_full_mc": 0.9599,
-    "P_graph_proxy_mc": 0.9599
+    "P_unique_halfrank_mc": 0.9599
    },
    {
     "M": 16,
@@ -64,7 +64,7 @@
     "P_full_theory": 0.7694185950346047,
     "E_unc_mc": 0.25315,
     "P_full_mc": 0.76805,
-    "P_graph_proxy_mc": 0.76795
+    "P_unique_halfrank_mc": 0.76795
    },
    {
     "M": 20,
@@ -73,7 +73,7 @@
     "P_full_theory": 0.4276696150509787,
     "E_unc_mc": 0.77835,
     "P_full_mc": 0.4262,
-    "P_graph_proxy_mc": 0.42525
+    "P_unique_halfrank_mc": 0.42525
    },
    {
     "M": 24,
@@ -82,7 +82,7 @@
     "P_full_theory": 0.14435626037510924,
     "E_unc_mc": 1.66205,
     "P_full_mc": 0.1423,
-    "P_graph_proxy_mc": 0.1405
+    "P_unique_halfrank_mc": 0.1405
    },
    {
     "M": 32,
@@ -91,7 +91,7 @@
     "P_full_theory": 0.0025122515433239896,
     "E_unc_mc": 4.45035,
     "P_full_mc": 0.00265,
-    "P_graph_proxy_mc": 0.00215
+    "P_unique_halfrank_mc": 0.00215
    },
    {
     "M": 40,
@@ -100,7 +100,7 @@
     "P_full_theory": 2.017561167916715e-06,
     "E_unc_mc": 8.40905,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 48,
@@ -109,7 +109,7 @@
     "P_full_theory": 2.8793693669519795e-11,
     "E_unc_mc": 13.1572,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 64,
@@ -118,7 +118,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 24.4886,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 80,
@@ -127,7 +127,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 37.20695,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 96,
@@ -136,7 +136,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 50.8677,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 128,
@@ -145,7 +145,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 79.6398,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 160,
@@ -154,7 +154,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 109.5862,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 200,
@@ -163,7 +163,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 147.8422,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    }
   ],
   "fixed_K_60": [
@@ -174,7 +174,7 @@
     "P_full_theory": 1.0,
     "E_unc_mc": 0.0,
     "P_full_mc": 1.0,
-    "P_graph_proxy_mc": 1.0
+    "P_unique_halfrank_mc": 1.0
    },
    {
     "M": 8,
@@ -183,7 +183,7 @@
     "P_full_theory": 0.9999999999954722,
     "E_unc_mc": 0.0,
     "P_full_mc": 1.0,
-    "P_graph_proxy_mc": 1.0
+    "P_unique_halfrank_mc": 1.0
    },
    {
     "M": 10,
@@ -192,7 +192,7 @@
     "P_full_theory": 0.9999999949197814,
     "E_unc_mc": 0.0,
     "P_full_mc": 1.0,
-    "P_graph_proxy_mc": 1.0
+    "P_unique_halfrank_mc": 1.0
    },
    {
     "M": 12,
@@ -201,7 +201,7 @@
     "P_full_theory": 0.9999996173012554,
     "E_unc_mc": 0.0,
     "P_full_mc": 1.0,
-    "P_graph_proxy_mc": 1.0
+    "P_unique_halfrank_mc": 1.0
    },
    {
     "M": 16,
@@ -210,7 +210,7 @@
     "P_full_theory": 0.9999378391177136,
     "E_unc_mc": 0.0001,
     "P_full_mc": 0.9999,
-    "P_graph_proxy_mc": 0.9999
+    "P_unique_halfrank_mc": 0.9999
    },
    {
     "M": 20,
@@ -219,7 +219,7 @@
     "P_full_theory": 0.998835798141474,
     "E_unc_mc": 0.0013,
     "P_full_mc": 0.9987,
-    "P_graph_proxy_mc": 0.9987
+    "P_unique_halfrank_mc": 0.9987
    },
    {
     "M": 24,
@@ -228,7 +228,7 @@
     "P_full_theory": 0.9920648532631928,
     "E_unc_mc": 0.00805,
     "P_full_mc": 0.99195,
-    "P_graph_proxy_mc": 0.99195
+    "P_unique_halfrank_mc": 0.99195
    },
    {
     "M": 32,
@@ -237,7 +237,7 @@
     "P_full_theory": 0.9158509785162047,
     "E_unc_mc": 0.0868,
     "P_full_mc": 0.9156,
-    "P_graph_proxy_mc": 0.9156
+    "P_unique_halfrank_mc": 0.9156
    },
    {
     "M": 40,
@@ -246,7 +246,7 @@
     "P_full_theory": 0.6824055823428766,
     "E_unc_mc": 0.3663,
     "P_full_mc": 0.68785,
-    "P_graph_proxy_mc": 0.68785
+    "P_unique_halfrank_mc": 0.68785
    },
    {
     "M": 48,
@@ -255,7 +255,7 @@
     "P_full_theory": 0.3485095085542174,
     "E_unc_mc": 1.00225,
     "P_full_mc": 0.3484,
-    "P_graph_proxy_mc": 0.34815
+    "P_unique_halfrank_mc": 0.34815
    },
    {
     "M": 64,
@@ -264,7 +264,7 @@
     "P_full_theory": 0.016964584109234133,
     "E_unc_mc": 3.61105,
     "P_full_mc": 0.0156,
-    "P_graph_proxy_mc": 0.01545
+    "P_unique_halfrank_mc": 0.01545
    },
    {
     "M": 80,
@@ -273,7 +273,7 @@
     "P_full_theory": 4.5143112796916153e-05,
     "E_unc_mc": 8.07295,
     "P_full_mc": 0.00015,
-    "P_graph_proxy_mc": 0.0001
+    "P_unique_halfrank_mc": 0.0001
    },
    {
     "M": 96,
@@ -282,7 +282,7 @@
     "P_full_theory": 3.537403734419303e-09,
     "E_unc_mc": 14.268,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 128,
@@ -291,7 +291,7 @@
     "P_full_theory": 4.447983270569387e-23,
     "E_unc_mc": 30.86635,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 160,
@@ -300,7 +300,7 @@
     "P_full_theory": 6.145617743397626e-48,
     "E_unc_mc": 51.4062,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 200,
@@ -309,7 +309,7 @@
     "P_full_theory": 0.0,
     "E_unc_mc": 80.75045,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    }
   ],
   "density_1": [
@@ -320,7 +320,7 @@
     "P_full_theory": 0.9072096875,
     "E_unc_mc": 0.0967,
     "P_full_mc": 0.9043,
-    "P_graph_proxy_mc": 0.9043
+    "P_unique_halfrank_mc": 0.9043
    },
    {
     "M": 8,
@@ -329,7 +329,7 @@
     "P_full_theory": 0.821088921353095,
     "E_unc_mc": 0.1876,
     "P_full_mc": 0.8203,
-    "P_graph_proxy_mc": 0.82015
+    "P_unique_halfrank_mc": 0.82015
    },
    {
     "M": 10,
@@ -338,7 +338,7 @@
     "P_full_theory": 0.7390370834031298,
     "E_unc_mc": 0.2835,
     "P_full_mc": 0.7375,
-    "P_graph_proxy_mc": 0.7374
+    "P_unique_halfrank_mc": 0.7374
    },
    {
     "M": 12,
@@ -347,7 +347,7 @@
     "P_full_theory": 0.6635850905052166,
     "E_unc_mc": 0.38075,
     "P_full_mc": 0.6625,
-    "P_graph_proxy_mc": 0.6623
+    "P_unique_halfrank_mc": 0.6623
    },
    {
     "M": 16,
@@ -356,7 +356,7 @@
     "P_full_theory": 0.5332604899329362,
     "E_unc_mc": 0.57775,
     "P_full_mc": 0.53055,
-    "P_graph_proxy_mc": 0.52995
+    "P_unique_halfrank_mc": 0.52995
    },
    {
     "M": 20,
@@ -365,7 +365,7 @@
     "P_full_theory": 0.4276696150509787,
     "E_unc_mc": 0.78045,
     "P_full_mc": 0.4236,
-    "P_graph_proxy_mc": 0.42285
+    "P_unique_halfrank_mc": 0.4229
    },
    {
     "M": 24,
@@ -374,7 +374,7 @@
     "P_full_theory": 0.34266344381087466,
     "E_unc_mc": 0.9726,
     "P_full_mc": 0.33805,
-    "P_graph_proxy_mc": 0.3371
+    "P_unique_halfrank_mc": 0.3371
    },
    {
     "M": 32,
@@ -383,7 +383,7 @@
     "P_full_theory": 0.2196850662636093,
     "E_unc_mc": 1.3676,
     "P_full_mc": 0.2217,
-    "P_graph_proxy_mc": 0.2212
+    "P_unique_halfrank_mc": 0.2212
    },
    {
     "M": 40,
@@ -392,7 +392,7 @@
     "P_full_theory": 0.14072037228350656,
     "E_unc_mc": 1.7722,
     "P_full_mc": 0.1392,
-    "P_graph_proxy_mc": 0.13855
+    "P_unique_halfrank_mc": 0.13855
    },
    {
     "M": 48,
@@ -401,7 +401,7 @@
     "P_full_theory": 0.09010128513029991,
     "E_unc_mc": 2.1867,
     "P_full_mc": 0.0892,
-    "P_graph_proxy_mc": 0.08845
+    "P_unique_halfrank_mc": 0.08845
    },
    {
     "M": 64,
@@ -410,7 +410,7 @@
     "P_full_theory": 0.036915739333289316,
     "E_unc_mc": 2.97515,
     "P_full_mc": 0.0379,
-    "P_graph_proxy_mc": 0.0375
+    "P_unique_halfrank_mc": 0.0375
    },
    {
     "M": 80,
@@ -419,7 +419,7 @@
     "P_full_theory": 0.015118791956414818,
     "E_unc_mc": 3.7289,
     "P_full_mc": 0.01665,
-    "P_graph_proxy_mc": 0.01655
+    "P_unique_halfrank_mc": 0.01655
    },
    {
     "M": 96,
@@ -428,7 +428,7 @@
     "P_full_theory": 0.006190652049176893,
     "E_unc_mc": 4.54425,
     "P_full_mc": 0.0057,
-    "P_graph_proxy_mc": 0.0057
+    "P_unique_halfrank_mc": 0.0057
    },
    {
     "M": 128,
@@ -437,7 +437,7 @@
     "P_full_theory": 0.0010376410199285702,
     "E_unc_mc": 6.15005,
     "P_full_mc": 0.00085,
-    "P_graph_proxy_mc": 0.0008
+    "P_unique_halfrank_mc": 0.0008
    },
    {
     "M": 160,
@@ -446,7 +446,7 @@
     "P_full_theory": 0.00017388951136851038,
     "E_unc_mc": 7.75585,
     "P_full_mc": 0.0,
-    "P_graph_proxy_mc": 0.0
+    "P_unique_halfrank_mc": 0.0
    },
    {
     "M": 200,
@@ -455,7 +455,7 @@
     "P_full_theory": 1.8642305634845264e-05,
     "E_unc_mc": 9.72975,
     "P_full_mc": 5e-05,
-    "P_graph_proxy_mc": 5e-05
+    "P_unique_halfrank_mc": 5e-05
    }
   ],
   "density_2": [
@@ -466,7 +466,7 @@
     "P_full_theory": 0.9985352176899951,
     "E_unc_mc": 0.00135,
     "P_full_mc": 0.99865,
-    "P_graph_proxy_mc": 0.99865
+    "P_unique_halfrank_mc": 0.99865
    },
    {
     "M": 8,
@@ -475,7 +475,7 @@
     "P_full_theory": 0.9956651529363602,
     "E_unc_mc": 0.00385,
     "P_full_mc": 0.99615,
-    "P_graph_proxy_mc": 0.99615
+    "P_unique_halfrank_mc": 0.99615
    },
    {
     "M": 10,
@@ -484,7 +484,7 @@
     "P_full_theory": 0.9920315691080194,
     "E_unc_mc": 0.0085,
     "P_full_mc": 0.99155,
-    "P_graph_proxy_mc": 0.99155
+    "P_unique_halfrank_mc": 0.99155
    },
    {
     "M": 12,
@@ -493,7 +493,7 @@
     "P_full_theory": 0.9879910348180476,
     "E_unc_mc": 0.0104,
     "P_full_mc": 0.98965,
-    "P_graph_proxy_mc": 0.98965
+    "P_unique_halfrank_mc": 0.98965
    },
    {
     "M": 16,
@@ -502,7 +502,7 @@
     "P_full_theory": 0.9793040733854482,
     "E_unc_mc": 0.02155,
     "P_full_mc": 0.97865,
-    "P_graph_proxy_mc": 0.97865
+    "P_unique_halfrank_mc": 0.97865
    },
    {
     "M": 20,
@@ -511,7 +511,7 @@
     "P_full_theory": 0.9702480056270124,
     "E_unc_mc": 0.029,
     "P_full_mc": 0.97145,
-    "P_graph_proxy_mc": 0.97145
+    "P_unique_halfrank_mc": 0.97145
    },
    {
     "M": 24,
@@ -520,7 +520,7 @@
     "P_full_theory": 0.9610507454396919,
     "E_unc_mc": 0.0409,
     "P_full_mc": 0.95975,
-    "P_graph_proxy_mc": 0.95975
+    "P_unique_halfrank_mc": 0.95975
    },
    {
     "M": 32,
@@ -529,7 +529,7 @@
     "P_full_theory": 0.9425820706304145,
     "E_unc_mc": 0.05735,
     "P_full_mc": 0.9438,
-    "P_graph_proxy_mc": 0.9438
+    "P_unique_halfrank_mc": 0.9438
    },
    {
     "M": 40,
@@ -538,7 +538,7 @@
     "P_full_theory": 0.9242476487041386,
     "E_unc_mc": 0.07655,
     "P_full_mc": 0.92625,
-    "P_graph_proxy_mc": 0.92625
+    "P_unique_halfrank_mc": 0.92625
    },
    {
     "M": 48,
@@ -547,7 +547,7 @@
     "P_full_theory": 0.9061610547686578,
     "E_unc_mc": 0.0955,
     "P_full_mc": 0.908,
-    "P_graph_proxy_mc": 0.908
+    "P_unique_halfrank_mc": 0.908
    },
    {
     "M": 64,
@@ -556,7 +556,7 @@
     "P_full_theory": 0.8708852931036835,
     "E_unc_mc": 0.13455,
     "P_full_mc": 0.8729,
-    "P_graph_proxy_mc": 0.8729
+    "P_unique_halfrank_mc": 0.8729
    },
    {
     "M": 80,
@@ -565,7 +565,7 @@
     "P_full_theory": 0.8368816229002489,
     "E_unc_mc": 0.17575,
     "P_full_mc": 0.83765,
-    "P_graph_proxy_mc": 0.83765
+    "P_unique_halfrank_mc": 0.83765
    },
    {
     "M": 96,
@@ -574,7 +574,7 @@
     "P_full_theory": 0.8041569231759288,
     "E_unc_mc": 0.2193,
     "P_full_mc": 0.8017,
-    "P_graph_proxy_mc": 0.8017
+    "P_unique_halfrank_mc": 0.8017
    },
    {
     "M": 128,
@@ -583,7 +583,7 @@
     "P_full_theory": 0.7424288556934175,
     "E_unc_mc": 0.2976,
     "P_full_mc": 0.73935,
-    "P_graph_proxy_mc": 0.73935
+    "P_unique_halfrank_mc": 0.73935
    },
    {
     "M": 160,
@@ -592,7 +592,7 @@
     "P_full_theory": 0.6853974923904308,
     "E_unc_mc": 0.37345,
     "P_full_mc": 0.68655,
-    "P_graph_proxy_mc": 0.68655
+    "P_unique_halfrank_mc": 0.68655
    },
    {
     "M": 200,
@@ -601,7 +601,7 @@
     "P_full_theory": 0.6202035961257647,
     "E_unc_mc": 0.47325,
     "P_full_mc": 0.61845,
-    "P_graph_proxy_mc": 0.61845
+    "P_unique_halfrank_mc": 0.61845
    }
   ],
   "coverage_c0": [
@@ -612,7 +612,7 @@
     "P_full_theory": 0.648875,
     "E_unc_mc": 0.37065,
     "P_full_mc": 0.65205,
-    "P_graph_proxy_mc": 0.651
+    "P_unique_halfrank_mc": 0.65145
    },
    {
     "M": 8,
@@ -621,7 +621,7 @@
     "P_full_theory": 0.5794608807899982,
     "E_unc_mc": 0.46945,
     "P_full_mc": 0.5833,
-    "P_graph_proxy_mc": 0.58205
+    "P_unique_halfrank_mc": 0.5823
    },
    {
     "M": 10,
@@ -630,7 +630,7 @@
     "P_full_theory": 0.5185798717555922,
     "E_unc_mc": 0.5773,
     "P_full_mc": 0.5219,
-    "P_graph_proxy_mc": 0.52025
+    "P_unique_halfrank_mc": 0.5204
    },
    {
     "M": 12,
@@ -639,7 +639,7 @@
     "P_full_theory": 0.46416893152564825,
     "E_unc_mc": 0.6833,
     "P_full_mc": 0.4623,
-    "P_graph_proxy_mc": 0.4609
+    "P_unique_halfrank_mc": 0.4609
    },
    {
     "M": 16,
@@ -648,7 +648,7 @@
     "P_full_theory": 0.45505701450896774,
     "E_unc_mc": 0.7076,
     "P_full_mc": 0.4553,
-    "P_graph_proxy_mc": 0.45445
+    "P_unique_halfrank_mc": 0.45445
    },
    {
     "M": 20,
@@ -657,7 +657,7 @@
     "P_full_theory": 0.4276696150509787,
     "E_unc_mc": 0.7763,
     "P_full_mc": 0.4282,
-    "P_graph_proxy_mc": 0.4274
+    "P_unique_halfrank_mc": 0.4274
    },
    {
     "M": 24,
@@ -666,7 +666,7 @@
     "P_full_theory": 0.4475848182227029,
     "E_unc_mc": 0.74585,
     "P_full_mc": 0.44535,
-    "P_graph_proxy_mc": 0.44485
+    "P_unique_halfrank_mc": 0.44485
    },
    {
     "M": 32,
@@ -675,7 +675,7 @@
     "P_full_theory": 0.40872038998375265,
     "E_unc_mc": 0.83295,
     "P_full_mc": 0.40855,
-    "P_graph_proxy_mc": 0.40835
+    "P_unique_halfrank_mc": 0.40835
    },
    {
     "M": 40,
@@ -684,7 +684,7 @@
     "P_full_theory": 0.42529615942596577,
     "E_unc_mc": 0.81315,
     "P_full_mc": 0.42315,
-    "P_graph_proxy_mc": 0.4229
+    "P_unique_halfrank_mc": 0.4229
    },
    {
     "M": 48,
@@ -693,7 +693,7 @@
     "P_full_theory": 0.3980291771008546,
     "E_unc_mc": 0.8832,
     "P_full_mc": 0.39615,
-    "P_graph_proxy_mc": 0.396
+    "P_unique_halfrank_mc": 0.396
    },
    {
     "M": 64,
@@ -702,7 +702,7 @@
     "P_full_theory": 0.3956970007005433,
     "E_unc_mc": 0.8869,
     "P_full_mc": 0.3982,
-    "P_graph_proxy_mc": 0.39795
+    "P_unique_halfrank_mc": 0.39795
    },
    {
     "M": 80,
@@ -711,7 +711,7 @@
     "P_full_theory": 0.38903505229403185,
     "E_unc_mc": 0.9168,
     "P_full_mc": 0.3872,
-    "P_graph_proxy_mc": 0.3872
+    "P_unique_halfrank_mc": 0.3872
    },
    {
     "M": 96,
@@ -720,7 +720,7 @@
     "P_full_theory": 0.39556602135127034,
     "E_unc_mc": 0.90275,
     "P_full_mc": 0.3974,
-    "P_graph_proxy_mc": 0.39735
+    "P_unique_halfrank_mc": 0.39735
    },
    {
     "M": 128,
@@ -729,7 +729,7 @@
     "P_full_theory": 0.38963278340801333,
     "E_unc_mc": 0.9282,
     "P_full_mc": 0.3851,
-    "P_graph_proxy_mc": 0.3851
+    "P_unique_halfrank_mc": 0.3851
    },
    {
     "M": 160,
@@ -738,7 +738,7 @@
     "P_full_theory": 0.3810616988976577,
     "E_unc_mc": 0.93765,
     "P_full_mc": 0.386,
-    "P_graph_proxy_mc": 0.3859
+    "P_unique_halfrank_mc": 0.3859
    },
    {
     "M": 200,
@@ -747,7 +747,7 @@
     "P_full_theory": 0.3813451672984855,
     "E_unc_mc": 0.9577,
     "P_full_mc": 0.38145,
-    "P_graph_proxy_mc": 0.3814
+    "P_unique_halfrank_mc": 0.3814
    }
   ],
   "coverage_c2": [
@@ -758,7 +758,7 @@
     "P_full_theory": 0.97660089921875,
     "E_unc_mc": 0.0226,
     "P_full_mc": 0.9774,
-    "P_graph_proxy_mc": 0.9774
+    "P_unique_halfrank_mc": 0.9774
    },
    {
     "M": 8,
@@ -767,7 +767,7 @@
     "P_full_theory": 0.9548625486365765,
     "E_unc_mc": 0.046,
     "P_full_mc": 0.9543,
-    "P_graph_proxy_mc": 0.9543
+    "P_unique_halfrank_mc": 0.9543
    },
    {
     "M": 10,
@@ -776,7 +776,7 @@
     "P_full_theory": 0.9530111382575267,
     "E_unc_mc": 0.04835,
     "P_full_mc": 0.95205,
-    "P_graph_proxy_mc": 0.95205
+    "P_unique_halfrank_mc": 0.95205
    },
    {
     "M": 12,
@@ -785,7 +785,7 @@
     "P_full_theory": 0.933546530381384,
     "E_unc_mc": 0.064,
     "P_full_mc": 0.93695,
-    "P_graph_proxy_mc": 0.93695
+    "P_unique_halfrank_mc": 0.93695
    },
    {
     "M": 16,
@@ -794,7 +794,7 @@
     "P_full_theory": 0.9292610515219528,
     "E_unc_mc": 0.0706,
     "P_full_mc": 0.93075,
-    "P_graph_proxy_mc": 0.93075
+    "P_unique_halfrank_mc": 0.93075
    },
    {
     "M": 20,
@@ -803,7 +803,7 @@
     "P_full_theory": 0.9225024114218571,
     "E_unc_mc": 0.07805,
     "P_full_mc": 0.92425,
-    "P_graph_proxy_mc": 0.92425
+    "P_unique_halfrank_mc": 0.92425
    },
    {
     "M": 24,
@@ -812,7 +812,7 @@
     "P_full_theory": 0.9147996297016325,
     "E_unc_mc": 0.0879,
     "P_full_mc": 0.9151,
-    "P_graph_proxy_mc": 0.9151
+    "P_unique_halfrank_mc": 0.9151
    },
    {
     "M": 32,
@@ -821,7 +821,7 @@
     "P_full_theory": 0.9074879264171324,
     "E_unc_mc": 0.09405,
     "P_full_mc": 0.90985,
-    "P_graph_proxy_mc": 0.90985
+    "P_unique_halfrank_mc": 0.90985
    },
    {
     "M": 40,
@@ -830,7 +830,7 @@
     "P_full_theory": 0.8977742186307953,
     "E_unc_mc": 0.10435,
     "P_full_mc": 0.8996,
-    "P_graph_proxy_mc": 0.8996
+    "P_unique_halfrank_mc": 0.8996
    },
    {
     "M": 48,
@@ -839,7 +839,7 @@
     "P_full_theory": 0.893855334431622,
     "E_unc_mc": 0.11225,
     "P_full_mc": 0.8934,
-    "P_graph_proxy_mc": 0.8934
+    "P_unique_halfrank_mc": 0.8934
    },
    {
     "M": 64,
@@ -848,7 +848,7 @@
     "P_full_theory": 0.8922967118966773,
     "E_unc_mc": 0.11495,
     "P_full_mc": 0.89155,
-    "P_graph_proxy_mc": 0.89155
+    "P_unique_halfrank_mc": 0.89155
    },
    {
     "M": 80,
@@ -857,7 +857,7 @@
     "P_full_theory": 0.8898784890541221,
     "E_unc_mc": 0.11565,
     "P_full_mc": 0.8906,
-    "P_graph_proxy_mc": 0.8906
+    "P_unique_halfrank_mc": 0.8906
    },
    {
     "M": 96,
@@ -866,7 +866,7 @@
     "P_full_theory": 0.8879454052842793,
     "E_unc_mc": 0.1185,
     "P_full_mc": 0.8867,
-    "P_graph_proxy_mc": 0.8867
+    "P_unique_halfrank_mc": 0.8867
    },
    {
     "M": 128,
@@ -875,7 +875,7 @@
     "P_full_theory": 0.8839979650794396,
     "E_unc_mc": 0.12465,
     "P_full_mc": 0.88245,
-    "P_graph_proxy_mc": 0.88245
+    "P_unique_halfrank_mc": 0.88245
    },
    {
     "M": 160,
@@ -884,7 +884,7 @@
     "P_full_theory": 0.8821666996154436,
     "E_unc_mc": 0.12715,
     "P_full_mc": 0.87995,
-    "P_graph_proxy_mc": 0.87995
+    "P_unique_halfrank_mc": 0.87995
    },
    {
     "M": 200,
@@ -893,13 +893,12 @@
     "P_full_theory": 0.8802645747159976,
     "E_unc_mc": 0.13055,
     "P_full_mc": 0.8771,
-    "P_graph_proxy_mc": 0.8771
+    "P_unique_halfrank_mc": 0.8771
    }
   ]
  },
  "poisson_limit": {
   "c0": 0.36787944117144233,
   "c2": 0.8734230184931167
- },
- "graph_proxy_definition": "Full coverage and at least two distinct supports in every connected component; no Hamiltonian kernels are sampled or verified."
+ }
 }

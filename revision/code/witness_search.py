@@ -1,18 +1,14 @@
 """
-Why the uniqueness of the half-rank ground space is not proved here (Sec. IV A remark).
+Witnesses for half-rank uniqueness (Theorem 2 of the manuscript).
 
-Lemma 1 (almost-sure constancy) reduces the claim g_Gamma = 1 to exhibiting ONE choice of
-clause ground spaces whose intersection is one-dimensional.  The natural explicit family is
-the set of *coordinate* subspaces: pick, for each clause, a set T_k of product basis vectors
-(in the basis adapted to the planted block states) with |T_k| = d_k/2 and 0...0 in T_k.  For
-such a choice the intersection is spanned by the product basis vectors whose label restricts
-into T_k on every clause, so its dimension is the number of satisfying assignments of a
-constraint satisfaction problem.
-
-`min_coordinate_witness` enumerates that family exhaustively for a given hypergraph.  For the
-component S1 = {0,1,2}, S2 = {2,3,4} the minimum is 4, never 1: coordinate witnesses cannot
-certify uniqueness, and any witness must use clause ground spaces entangled across blocks.
-`haar_dimension` shows that random (entangled) draws do achieve 1 for the same hypergraph.
+Lemma 1 (almost-sure constancy) reduces the two-clause case to exhibiting ONE choice of
+clause ground spaces whose intersection is one-dimensional.
+`min_coordinate_witness` shows that coordinate subspaces, spanned by product basis vectors
+adapted to the planted block states, do not suffice: for S1 = {0,1,2}, S2 = {2,3,4} the
+minimum dimension is 4.  `theorem2_witness_dimension` builds the witness used in the proof,
+which is spanned by product vectors from a non-adapted choice on the shared block, and
+`haar_dimension` confirms dimension 1 for random draws.  (Earlier releases stated that any
+witness must be entangled across blocks; that statement was incorrect.)
 """
 from __future__ import annotations
 
@@ -87,9 +83,20 @@ def haar_dimension(M: int, supports, trials: int = 20, seed: int = 0):
     return dims
 
 
+def theorem2_witness_dimension(a: int = 4, b: int = 4):
+    """Intersection dimension for the explicit witness with a shared qubit (s = 2):
+    G1 = span{|0>|0>, |i>|1>}, G2 = span{|0>|0>, |+>|j>}; supports A+O and O+B."""
+    z, o = np.array([1.0, 0.0]), np.array([0.0, 1.0])
+    p = (z + o) / np.sqrt(2)
+    G1 = np.array([np.kron(np.eye(a)[i], z if i == 0 else o) for i in range(a)]).T
+    G2 = np.array([np.kron(z if j == 0 else p, np.eye(b)[j]) for j in range(b)]).T
+    P = np.kron(np.eye(2 * a) - G1 @ G1.T, np.eye(b)) + np.kron(np.eye(a), np.eye(2 * b) - G2 @ G2.T)
+    return int(np.sum(np.linalg.eigvalsh(P) < 1e-9))
+
+
 if __name__ == "__main__":
     sup = [[0, 1, 2], [2, 3, 4]]
     print("hypergraph S1={0,1,2}, S2={2,3,4} (connected, two distinct supports)")
     print("  min over all coordinate witnesses :", min_coordinate_witness(5, sup))
-    print("  Haar (entangled) draws            :", sorted(haar_dimension(5, sup)))
-    print("=> coordinate witnesses cannot certify g_Gamma = 1; random entangled draws do.")
+    print("  Haar draws                        :", sorted(haar_dimension(5, sup)))
+    print("  explicit Theorem 2 witness        :", theorem2_witness_dimension())

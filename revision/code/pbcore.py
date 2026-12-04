@@ -347,8 +347,10 @@ def structural_dimension(inst: Instance) -> Dict[str, object]:
       * bimodal (local kernel strictly larger): the factorization over components is
         exact, uncovered blocks give 2^{|A_i|}, and a component consisting of clauses
         on a single identical support contributes dim of the intersection of those
-        local kernels (computed exactly); larger components are *predicted* to
-        contribute m (verified numerically, not proven) -> exact=False if any exist.
+        local kernels (computed exactly); for m = 1, larger components contribute 1 with
+        probability one (Theorem 2 of the manuscript).  They set exact=False because an
+        almost-sure statement does not certify an individual finite-precision instance.
+        For m > 1 the value m is a prediction only.
     """
     supports = [c.Sk for c in inst.clauses]
     unc, comps = hypergraph_components(inst.M, supports)

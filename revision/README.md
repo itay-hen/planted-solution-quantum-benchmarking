@@ -1,10 +1,10 @@
-# Corrected v22 revision code and data
+# Revision code and data (release v30)
 
 This is the validated implementation and numerical data for *Certified
 Planted-Solution Pauli Hamiltonians for Ground-State Benchmarking* (Kalev & Hen).
-The code-only repository release is `v22-r2`; it retains the validated
-source/data snapshot `v22-r1`, SHA-256
-`0bd8a3597f20c5e59120794a861e61d7923b6643d23d5f4b63a96a5fdbe7735b`.
+Release `v30` adds to `v22-r2` the bootstrap script and intervals of Table IV, the
+exact half-rank uniqueness criterion in Fig. 2, the Fig. 4 script, and tests of
+Theorem 2. The spectral-scan, baseline and earlier-ensemble records are unchanged.
 Every code, vendor, dependency and data file is pinned in [MANIFEST.json](MANIFEST.json).
 
 This directory is independent of the older `planted_benchmark` package at the
@@ -22,11 +22,12 @@ python3 -m pip install -r revision/requirements.txt
 cd revision/code
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tests_pbcore.py
 python3 make_figures.py
+python3 gap_bootstrap.py
 ```
 
-All 20 checks pass, including 672 structural-dimension versus exact-diagonalization
+All 21 checks pass, including 672 structural-dimension versus exact-diagonalization
 cases, 106 multi-planted cases, and regression checks for Clifford prefixes,
-block partitions, and serialized certification keys. The three table bodies and
+block partitions, and serialized certification keys. The table bodies and
 `numbers.json` reproduce from the bundled records without rerunning the full
 numerical campaign. `make_figures.py` writes figures under `revision/figs/`.
 
@@ -75,8 +76,9 @@ Older incomplete v3 keys without local matrices must be re-exported.
 | `run_coverage.py` | Exact coverage theory and Monte Carlo support sampling |
 | `run_product_baseline.py` | Generator-aware product-state optimization |
 | `reanalyze_v21.py` | Earlier-ensemble re-analysis; requires a separate original archive |
-| `make_figures.py` | Figures, three tables and numerical summaries from bundled records |
-| `witness_search.py` | Coordinate-witness obstruction and small Haar examples |
+| `gap_bootstrap.py` | Table IV bootstrap intervals |
+| `make_figures.py` | Figures 2-4, three tables and numerical summaries from bundled records |
+| `witness_search.py` | Coordinate-witness minimum, Theorem 2 witness, Haar examples |
 | `make_repro_report.py` | Current environment and source hashes |
 
 The dataset includes 7,000 gap evaluations over 1,400 nested sequences, 180
@@ -98,13 +100,11 @@ release; the tests and processed-data consistency checks were rerun.
 - Clifford conjugation preserves the spectrum, term count and coefficient
   magnitudes. A Clifford-dressed Haar block-product state is generally not a
   stabilizer state.
-- Half-rank uniqueness on general connected components remains unproved. The
-  spectral scan uses a numerical deflation check; coverage certification is a
-  theorem for unique local ground spaces.
-- Figure 2's open markers are a graph proxy, not verified uniqueness: full coverage
-  and at least two distinct supports per connected component. Repeated clauses on
-  one support can already have a unique common ground state and are excluded by
-  that proxy. Its data field is `P_graph_proxy_mc`.
+- Half-rank uniqueness holds almost surely for every connected component with at
+  least two clauses (Theorem 2 of the manuscript). This is a statement about the
+  ideal ensemble; the spectral scan also verifies each instance numerically.
+- Figure 2's open markers show that criterion (full coverage and at least two
+  clauses per connected component). Its data field is `P_unique_halfrank_mc`.
 - Unscrambled single-qubit-block instances succumb to the tested product-state
   baseline. Identity coefficients can leak energy; random local energy shifts do
   not harden a traceless public Hamiltonian.

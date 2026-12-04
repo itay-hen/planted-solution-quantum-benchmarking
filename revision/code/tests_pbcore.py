@@ -326,7 +326,7 @@ def t10():
     return "identity removed, trace zero, public E0 reproduced; lambda_0 shifts invisible"
 
 
-@check("T11 coordinate witnesses cannot certify half-rank uniqueness; Haar draws give dim 1")
+@check("T11 half-rank witnesses: coordinate minimum 4; Theorem 2 witness and Haar draws give dim 1")
 def t11():
     import witness_search as ws
     sup = [[0, 1, 2], [2, 3, 4]]
@@ -334,7 +334,42 @@ def t11():
     haar = ws.haar_dimension(5, sup, trials=5)
     assert best == 4, best
     assert haar == {1}, haar
-    return f"min coordinate witness = {best}; Haar draws = {sorted(haar)}"
+    assert ws.theorem2_witness_dimension() == 1
+    return f"min coordinate witness = {best}; Theorem 2 witness = 1; Haar draws = {sorted(haar)}"
+
+
+@check("T15 Theorem 2: half-rank ground dimension on random hypergraphs (mixed block and clause sizes)")
+def t15():
+    rng = np.random.default_rng(11)
+    count = multi = 0
+    while count < 200:
+        M = int(rng.integers(2, 6))
+        dims = [2 ** int(rng.integers(1, 3)) for _ in range(M)]
+        D = int(np.prod(dims))
+        if D > 128:
+            continue
+        K = int(rng.integers(1, 5))
+        sup = [sorted(int(i) for i in rng.choice(M, size=int(rng.integers(1, min(3, M) + 1)), replace=False))
+               for _ in range(K)]
+        B = np.zeros((D, D), complex)
+        for S in sup:
+            d = int(np.prod([dims[i] for i in S]))
+            Q, _ = np.linalg.qr(rng.standard_normal((d - 1, d - 1)) + 1j * rng.standard_normal((d - 1, d - 1)))
+            u = np.eye(d, dtype=complex)
+            u[1:, 1:] = Q
+            G = u[:, :d // 2]
+            order = S + [i for i in range(M) if i not in S]
+            A = np.kron(np.eye(d) - G @ G.conj().T, np.eye(D // d)).reshape([dims[i] for i in order] * 2)
+            inv = [int(i) for i in np.argsort(order)]
+            B += A.transpose(inv + [M + i for i in inv]).reshape(D, D)
+        iso = [k for k in range(K) if all(not set(sup[k]) & set(sup[l]) for l in range(K) if l != k)]
+        pred = int(np.prod([np.prod([dims[i] for i in sup[k]]) // 2 for k in iso] or [1]))
+        pred *= int(np.prod([dims[i] for i in range(M) if not any(i in S for S in sup)] or [1]))
+        num = int(np.sum(np.linalg.eigvalsh(B) < 1e-10))
+        assert num == pred, (dims, sup, num, pred)
+        count += 1
+        multi += len(iso) < K
+    return f"{count} instances ({multi} with a multi-clause component), 0 mismatches"
 
 
 @check("T12 prefixes preserve the Clifford frame and reject invalid lengths")
@@ -402,7 +437,7 @@ def t14():
 
 if __name__ == "__main__":
     for f in (t0, t0b, t1, t2, t3, t4, t4b, t4c, t5, t6, t6b, t7, t8, t8b, t9, t10, t11,
-              t12, t13, t14):
+              t12, t13, t14, t15):
         f()
     ok = True
     for name, passed, msg in RESULTS:

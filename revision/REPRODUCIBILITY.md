@@ -1,6 +1,6 @@
-# Reproducibility report — qb_gs_v22 revision
+# Reproducibility report — release v30
 
-Generated 2026-11-15T13:32:50 by `code/make_repro_report.py`.
+Generated 2026-11-15 by `code/make_repro_report.py`; code hashes, the bootstrap entry and the coverage data updated 2026-12-03.
 
 This records the current validation environment. Original numerical results were generated with Python 3.13.4, NumPy 2.2.6, SciPy 1.16.3 and Matplotlib 3.10.3 on an Apple M3 Max; the full spectral and optimization campaigns have not been rerun by this report generator.
 
@@ -14,23 +14,22 @@ This records the current validation environment. Original numerical results were
 
 ## Code versions (SHA-256, first 16 hex digits)
 
-The project folder is not under version control; file hashes identify the exact code.
-
 - `vendor/qb_planted_v5.py`: `ffc95a43458810ad`
 - `requirements.txt`: `e02adfbdc4ad271b`
 - `code/build_submission.py`: `8b133e5a794ddc18`
+- `code/gap_bootstrap.py`: `2e3181aabc42e309`
 - `code/make_fig_pipeline.py`: `855a9d4fc1f62c73`
-- `code/make_figures.py`: `715968599fbe8c5e`
+- `code/make_figures.py`: `7f1fd736721f41ca`
 - `code/make_repro_report.py`: `8cc213482031da9f`
-- `code/package_release.py`: `3d39ad65f33178f2`
-- `code/pbcore.py`: `220abc3d453aa7ee`
+- `code/package_release.py`: `3660261c27cbc1e7`
+- `code/pbcore.py`: `37ef8c1078259fb8`
 - `code/publish.py`: `d34dcd06e42b095a`
 - `code/reanalyze_v21.py`: `047c27dab34f4461`
-- `code/run_coverage.py`: `d3d3ccdd27b130fd`
+- `code/run_coverage.py`: `50e948afae5674f7`
 - `code/run_gap_scan.py`: `babfd60838533933`
 - `code/run_product_baseline.py`: `ac6f1dea2bf72617`
-- `code/tests_pbcore.py`: `66b555945ceb3c6e`
-- `code/witness_search.py`: `845d7290ada3af95`
+- `code/tests_pbcore.py`: `d16a6727686853ba`
+- `code/witness_search.py`: `d3b4f6bc5baa0ff6`
 
 ## Random seeds
 
@@ -38,6 +37,7 @@ The project folder is not under version control; file hashes identify the exact 
 - Original (v21) data: seeds in the separate original archive's `*_key.json` (`params.seed`); pass its directory via `reanalyze_v21.py --original-data PATH`.
 - Coverage-scale scan: `20260922 + 1000 n + i` (half-rank), `+500` (projector), i = instance index; Lanczos start vector from `default_rng(s + 7919)`.
 - Coverage Monte Carlo: `random.Random(4242)`; 20000 trials per point.
+- Bootstrap intervals (Table IV): `default_rng(20261124)`; 20000 resamples per point.
 - Product baseline: instance seeds `777000 + 1000 n + i`; restarts from `default_rng([20260923, n, i, block_size, clifford])`; the |A_i|=2 arm is run for n <= 20 only.
 
 ## Solver settings
@@ -65,7 +65,7 @@ Run from `revision/code/`:
 python3 -m pip install -r ../requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tests_pbcore.py
 python3 make_figures.py
-python3 make_repro_report.py
+python3 gap_bootstrap.py
 ```
 
 Full experiment reruns are optional and expensive:

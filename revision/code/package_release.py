@@ -11,7 +11,7 @@ import re
 import zipfile
 
 REV = Path(__file__).resolve().parent.parent
-VERSION = "v22-r1"
+VERSION = "v30"
 
 
 def manifest():

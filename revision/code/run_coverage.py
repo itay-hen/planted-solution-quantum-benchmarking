@@ -4,10 +4,8 @@ Coverage statistics for the three clause-count regimes (Sec. IV B of the revisio
 For q = 3 single-qubit blocks (M = n) and clause supports drawn as in the generator
 (each clause: q distinct blocks uniformly at random; clauses i.i.d.):
   * exact P(N_unc = 0) (inclusion-exclusion, exact rationals) and E[N_unc] = M (1-q/M)^K;
-  * Monte Carlo of N_unc and of a graph proxy: full coverage and at least two
-    distinct supports per connected component. This proxy is not verified uniqueness.
-    Repeated clauses on a single support can already have a one-dimensional kernel;
-    this graph-only calculation does not evaluate their local intersections.
+  * Monte Carlo of N_unc and of the half-rank uniqueness criterion (Theorem 2 of the manuscript):
+    full coverage and at least two clauses in every connected component.
 Output: ../data/coverage.json
 """
 import json
@@ -37,7 +35,7 @@ TRIALS = 20000
 def mc(M, K, rng):
     unc_sum = 0
     full = 0
-    uniq_half = 0
+    uniq_thm = 0
     for _ in range(TRIALS):
         sup = [tuple(sorted(rng.sample(range(M), Q))) for _ in range(K)]
         cov = set(b for s in sup for b in s)
@@ -46,9 +44,9 @@ def mc(M, K, rng):
         if u == 0:
             full += 1
             _, comps = pb.hypergraph_components(M, sup)
-            if all(len({sup[k] for k in cls}) > 1 for _, cls in comps):
-                uniq_half += 1
-    return unc_sum / TRIALS, full / TRIALS, uniq_half / TRIALS
+            if all(len(cls) > 1 for _, cls in comps):
+                uniq_thm += 1
+    return unc_sum / TRIALS, full / TRIALS, uniq_thm / TRIALS
 
 
 def main():
@@ -63,7 +61,7 @@ def main():
             e_mc, p_mc, u_mc = mc(M, K, rng)
             rows.append({"M": M, "K": K, "E_unc_theory": pb.expected_uncovered(M, Q, K),
                          "P_full_theory": pb.prob_full_coverage(M, Q, K),
-                         "E_unc_mc": e_mc, "P_full_mc": p_mc, "P_graph_proxy_mc": u_mc})
+                         "E_unc_mc": e_mc, "P_full_mc": p_mc, "P_unique_halfrank_mc": u_mc})
         res["regimes"][name] = rows
         print(name, [(r["M"], r["K"], round(r["P_full_theory"], 4), r["P_full_mc"]) for r in rows[:4]], flush=True)
     res["poisson_limit"] = {"c0": math.exp(-1.0), "c2": math.exp(-math.exp(-2.0))}
